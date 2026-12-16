@@ -742,3 +742,90 @@ select:focus-visible {
   text-shadow: none !important;
   font-weight: 600;
 }
+/* =========================================
+   RESPONSIVIDADE: TELA CHEIA NO PC E MOBILE
+   ========================================= */
+
+/* 1. PC / TELAS GRANDES: Expande o jogo para aproveitar a tela */
+@media (min-width: 821px) {
+  main {
+    max-width: 1440px !important; /* Aumenta de 980px para 1440px */
+    width: 96% !important;
+    min-height: 100vh;
+    align-content: center; /* Centraliza verticalmente na tela */
+    grid-template-columns: minmax(520px, 680px) minmax(360px, 1fr) !important;
+    gap: 24px !important;
+    padding: 20px !important;
+  }
+
+  canvas {
+    max-width: 680px !important; /* Tabuleiro bem maior no PC */
+  }
+
+  h1 {
+    font-size: 26px !important;
+  }
+
+  #sub {
+    font-size: 16px !important;
+  }
+
+  #info, #log {
+    font-size: 16px !important;
+  }
+
+  #log {
+    height: 190px !important;
+  }
+
+  #acts button {
+    font-size: 14px !important;
+    min-height: 50px !important;
+  }
+}
+
+/* 2. MOBILE / CELULAR: Layout em coluna única otimizado para toque */
+@media (max-width: 820px) {
+  main {
+    grid-template-columns: 1fr !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+
+  canvas {
+    max-width: 100% !important; /* Ocupa toda a largura da tela do celular */
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 19px !important;
+    text-align: center;
+  }
+
+  #sub {
+    font-size: 13px !important;
+    text-align: center;
+  }
+
+  /* Botões mais altos para facilitar o toque com o polegar */
+  #acts {
+    gap: 8px !important;
+  }
+
+  #acts button {
+    min-height: 48px !important;
+    font-size: 12px !important;
+    padding: 8px 6px !important;
+  }
+
+  #log {
+    height: 115px !important; /* Compacta o log no celular para não exigir muita rolagem */
+  }
+}
+
+/* 3. CELULARES MUITO ESTREITOS (ex: iPhone SE / telas < 380px) */
+@media (max-width: 380px) {
+  #acts {
+    grid-template-columns: 1fr !important; /* Coloca 1 botão por linha se a tela for muito fina */
+  }
+}
