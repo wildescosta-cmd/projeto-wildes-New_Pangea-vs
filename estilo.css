@@ -459,6 +459,31 @@ select:focus-visible {
     margin-right: 0 !important;
   }
 }
+/* Centraliza o texto e organiza os botões em coluna dentro do modal */
+#ov > div {
+  text-align: center;
+}
+
+/* Faz todos os botões diretos do modal (como as opções de cidade e "Sair") ficarem empilhados e alinhados */
+#ov > div > button {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 10px;
+}
+
+/* Mantém a regra para listas de escolhas (.ch) também centralizadas */
+#ov .ch button {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 10px;
+}
+
+/* Diferencia o botão "Sair" (último botão) para não confundir com as ações */
+#ov > div > button:last-of-type {
+  margin-top: 16px;
+}
 
 /* =========================================
    6. CRÉDITOS ROLANTES (#cr)
