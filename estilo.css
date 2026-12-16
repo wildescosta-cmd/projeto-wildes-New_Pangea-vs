@@ -233,14 +233,96 @@ select:focus-visible {
 #acts button:nth-child(n+5) {
   grid-column: 1 / -1;
 }
+/* =========================================
+   HIERARQUIA TÁTICA DOS BOTÕES (#acts)
+   ========================================= */
+
+/* Define a cor dinâmica da Ordem (Padrão = Ouro) */
+#acts {
+  --cor-ordem: var(--ou);
+}
+#acts[data-ordem="P"] { --cor-ordem: var(--pe); } /* Pedra */
+#acts[data-ordem="D"] { --cor-ordem: var(--da); } /* Dao */
+#acts[data-ordem="V"] { --cor-ordem: var(--va); } /* Vazio */
+
+/* 1. BOTÃO DE ATAQUE COMUM (1º botão: ATACAR) - Estilo Aço/Combate Físico */
+#acts button:nth-child(1) {
+  background: linear-gradient(180deg, rgba(197, 204, 216, 0.16) 0%, rgba(197, 204, 216, 0.04) 100%);
+  border-color: rgba(197, 204, 216, 0.55);
+  color: #f4f7fb;
+}
+#acts button:nth-child(1):hover:not(:disabled) {
+  background: #c5ccd8;
+  border-color: #ffffff;
+  color: #0e1218;
+  box-shadow: 0 0 12px rgba(197, 204, 216, 0.5);
+}
+
+/* 2. BOTÕES DE PODER / HABILIDADE (2º e 3º botões) - Cor Dinâmica da Ordem */
+#acts button:nth-child(2),
+#acts button:nth-child(3) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cor-ordem) 22%, transparent) 0%, rgba(0, 0, 0, 0.25) 100%);
+  border: 1.5px solid var(--cor-ordem);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--cor-ordem) 25%, transparent);
+}
+#acts button:nth-child(2):hover:not(:disabled),
+#acts button:nth-child(3):hover:not(:disabled) {
+  background: var(--cor-ordem);
+  border-color: #ffffff;
+  color: #0e1218;
+  box-shadow: 0 0 15px var(--cor-ordem);
+}
+
+/* 3. BOTÃO DE MEDITAR / MENTE (4º botão) - Estilo Etéreo / Sanidade */
+#acts button:nth-child(4) {
+  background: linear-gradient(180deg, rgba(176, 90, 224, 0.15) 0%, rgba(176, 90, 224, 0.03) 100%);
+  border-color: rgba(176, 90, 224, 0.55);
+}
+#acts button:nth-child(4):hover:not(:disabled) {
+  background: var(--na);
+  border-color: #f3d9ff;
+  color: #0e1218;
+  box-shadow: 0 0 12px rgba(176, 90, 224, 0.5);
+}
+
+/* 4. BOTÃO DE ENCERRAR TURNO (5º botão) - Carmesim / Alerta de Fim de Turno */
+#acts button:nth-child(5) {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  background: linear-gradient(180deg, rgba(208, 65, 65, 0.22) 0%, rgba(120, 25, 25, 0.15) 100%);
+  border: 1px solid #d9534f;
+  color: #ffb8b5;
+}
+#acts button:nth-child(5):hover:not(:disabled) {
+  background: #c93b36;
+  border-color: #ff9996;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(217, 83, 79, 0.55);
+}
+
+/* 5. BOTÕES DE SISTEMA / MODO (6º em diante) - Discreto / Utilitário */
+#acts button:nth-child(n+6) {
+  grid-column: 1 / -1;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--ln);
+  color: var(--mt);
+  font-size: 12px;
+  min-height: 36px;
+}
+#acts button:nth-child(n+6):hover:not(:disabled) {
+  background: var(--ln);
+  border-style: solid;
+  color: var(--tx);
+}
 
 /* =========================================
-   5. MODAL / OVERLAY (#ov) E SLOTS (.sl)
+   5. MODAL / OVERLAY (#ov) E ESCOLHA DE TALISMÃS
    ========================================= */
 #ov {
   position: fixed;
   inset: 0;
-  background: #000;
+  background: rgba(5, 7, 10, 0.88);
+  backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -251,48 +333,106 @@ select:focus-visible {
 #ov > div {
   background: var(--pn);
   border: 1px solid var(--ou);
-  max-width: 520px;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  max-width: 560px;
+  width: 100%;
   max-height: 92%;
-  overflow: auto;
-  padding: 20px;
+  overflow-y: auto;
+  padding: 22px;
 }
 
 #ov h2 {
   margin: 0 0 8px;
   font-size: 22px;
   color: var(--ou);
+  letter-spacing: 0.05em;
 }
 
 #ov p {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
+  line-height: 1.45;
 }
 
-#ov button {
-  margin: 0 8px 8px 0;
+/* Organização dos campos de Nome e Talismã em colunas alinhadas */
+#ov label {
+  display: inline-flex;
+  flex-direction: column;
+  width: calc(50% - 6px);
+  vertical-align: top;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 4px;
 }
 
-#ov .ch button {
-  display: block;
-  width: 100%;
-  margin: 0 0 8px;
+/* Dá um espaço entre a coluna da esquerda (Nome) e a da direita (Talismã) */
+#ov label:nth-of-type(odd) {
+  margin-right: 12px;
+}
+
+/* Ícone da ordem alinhado com o texto do label */
+#ov label > span,
+#ov .sy {
+  vertical-align: middle;
 }
 
 .sy {
-  width: 22px;
-  height: 22px;
-  vertical-align: middle;
-  margin-right: 6px;
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
   object-fit: contain;
 }
 
+/* Campos de texto e seleção mais elegantes */
+#ov input,
+#ov select {
+  width: 100%;
+  background: var(--bg);
+  color: var(--tx);
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: Spectral, Georgia, serif;
+  font-size: 15px;
+  margin: 0;
+}
+
+#ov input:focus,
+#ov select:focus {
+  border-color: var(--ou);
+  outline: none;
+}
+
+/* Botão "Entrar na Batalha" em destaque e largura total */
+#ov > div > button:last-of-type {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  background: linear-gradient(180deg, var(--ou) 0%, #c49b32 100%);
+  color: #15110a;
+  font-weight: 700;
+  border-color: #fff3c4;
+}
+
+#ov > div > button:last-of-type:hover {
+  filter: brightness(1.08);
+}
+
+/* Mantém compatibilidade com a classe .sl (Slots de save) se você usar em outra tela */
 .sl {
   display: grid;
   grid-template-columns: auto 1fr 1fr 1fr;
-  gap: 6px;
+  gap: 8px;
   align-items: end;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--ln);
+}
+
+.sl label {
+  width: 100% !important;
+  margin: 0 !important;
 }
 
 .sl .sy {
@@ -300,16 +440,6 @@ select:focus-visible {
   height: 44px;
   margin: 0;
   align-self: center;
-}
-
-.sl label {
-  display: block;
-  font-size: 13px;
-}
-
-.sl input,
-.sl select {
-  margin: 2px 0 0;
 }
 
 #ov .sl button {
@@ -322,12 +452,11 @@ select:focus-visible {
   color: var(--mt);
 }
 
-@media (max-width: 560px) {
-  .sl {
-    grid-template-columns: auto 1fr;
-  }
-  .sl label:nth-of-type(1) {
-    grid-column: 2;
+/* Em telas pequenas (celular), coloca 1 campo por linha */
+@media (max-width: 500px) {
+  #ov label {
+    width: 100%;
+    margin-right: 0 !important;
   }
 }
 
