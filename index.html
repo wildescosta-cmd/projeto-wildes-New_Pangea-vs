@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>New Pangea: Tática das Névoas</title>
+    <meta name="claude:search" content="RPG tático por turnos em grade, estilo Final Fantasy Tactics, no mundo de New Pangea. Você move heróis da Pedra, do Dao e do Vazio, equipa talismãs proibidos e enfrenta Naimaris nas Névoas Eternas, controlando sua sanidade. Visual sombrio de fantasia com cores das três ordens.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+  </head>
+
+  <body>
+    <div id="st"></div>
+
+    <main>
+      <section>
+        <h1>New Pangea: Tática das Névoas</h1>
+        <p id="sub">Fase</p>
+        <canvas id="c" aria-label="Campo de batalha"></canvas>
+      </section>
+
+      <section>
+        <div class="pn" id="info">Escolha um herói no mapa.</div>
+
+        <div class="pn">
+          <div id="acts">
+            <button id="bA">Atacar</button>
+            <button id="bS">Habilidade da Ordem</button>
+            <button id="bT">Habilidade do Talismã</button>
+            <button id="bW" title="Gasta a ação do herói e recupera 10 de Mente">Meditar (+10 Mente)</button>
+            <button id="bE" style="grid-column: 1 / 3">Encerrar turno</button>
+            <button id="bM" style="grid-column: 1 / 3">Trocar de modo (História / Torre)</button>
+          </div>
+        </div>
+
+        <div class="pn" id="log"></div>
+
+        <div class="pn" style="font-size: 13px; color: var(--mt)">
+          Mover: toque numa casa azul. Altura maior que o alvo dá +25% de dano.
+          Névoa (casas esbranquiçadas) drena a Mente. Habilidade de outra ordem
+          custa 12 de Mente. Mente em 0 e o herói vira Corrompido.
+        </div>
+      </section>
+    </main>
+
+    <div id="ov">
+      <div id="ovb"></div>
+    </div>
+
+    <div id="mp">
+      <div id="mpw">
+        <img alt="Mapa de New Pangea" src="MAPA.png">
+        <div id="hs"></div>
+      </div>
+      <div id="mpt"></div>
+    </div>
+       <script src="script-1.js"></script>
+       <script src="script-2.js"></script>
+  </body>
+</html>
