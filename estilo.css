@@ -106,11 +106,11 @@ canvas {
    3. PAINÉIS, INFORMAÇÕES E LOG
    ========================================= */
 .pn {
-  background: linear-gradient(180deg, var(--pn) 0%, rgba(14, 18, 24, 0.95) 100%);
+  background: var(--pn);
   border: 1px solid var(--ln);
-  border-top-color: rgba(227, 187, 77, 0.25); /* Reflexo dourado sutil no topo */
+  border-top: 2px solid var(--ou); /* Filete dourado no topo de cada caixa */
   border-radius: 4px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   padding: 12px 14px;
   margin-bottom: 12px;
 }
