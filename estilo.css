@@ -699,43 +699,40 @@ select:focus-visible {
   margin-top: 18px !important;
 }
 /* =========================================
-   VISUAL SOMBRIO DAS NÉVOAS + LEITURA NÍTIDA
+   DEGRADÊ ESFUMAÇADO COM TODAS AS LETRAS CLARAS
    ========================================= */
 
-/* Degradê esfumaçado nos painéis (topo quente, base sombria) */
+/* Degradê cinza-chumbo esfumaçado (permite letras claras em toda a caixa) */
 .pn {
-  background: linear-gradient(180deg, #524a3e 0%, #141922 100%) !important;
-  border: 1px solid #3a4454 !important;
+  background: linear-gradient(180deg, #4f545c 0%, #262b33 50%, #11151c 100%) !important;
+  border: 1px solid #6b7280 !important;
   border-top: 2px solid var(--ou) !important;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
-  color: #f4efe2 !important;
 }
 
-/* Todas as letras dos painéis, log e dicas em creme claro com sombra suave */
+/* TODAS as letras claras e nítidas em todas as caixas */
 .pn,
 #info,
 #log,
 #log p,
 .note {
-  color: #f4efe2 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  color: #f8f5ec !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
 }
 
 #info b {
   color: #f7d06b !important;
 }
 
-/* Fundo escuro translúcido dentro dos botões para destacar as letras claras */
+/* Botões translúcidos mostrando o degradê por trás + letras claras */
 #acts button {
-  background-color: rgba(14, 18, 24, 0.72) !important;
-  color: #f4efe2 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95) !important;
 }
 
-/* Botões desativados (antes de clicar no herói) com letras bem legíveis */
 #acts button:disabled {
   opacity: 0.78 !important;
-  background-color: rgba(14, 18, 24, 0.58) !important;
-  color: #d8d2c5 !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  color: #e2ddd2 !important;
 }
-
