@@ -699,25 +699,43 @@ select:focus-visible {
   margin-top: 18px !important;
 }
 /* =========================================
-   CORREÇÃO DEFINITIVA DE CONTRASTE E FUNDO
+   VISUAL SOMBRIO DAS NÉVOAS + LEITURA NÍTIDA
    ========================================= */
+
+/* Degradê esfumaçado nos painéis (topo quente, base sombria) */
 .pn {
-  background: var(--pn) !important;
-  background-image: none !important;
-  color: var(--tx) !important;
+  background: linear-gradient(180deg, #524a3e 0%, #141922 100%) !important;
+  border: 1px solid #3a4454 !important;
+  border-top: 2px solid var(--ou) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+  color: #f4efe2 !important;
 }
 
-#log, .note {
-  color: var(--tx) !important;
+/* Todas as letras dos painéis, log e dicas em creme claro com sombra suave */
+.pn,
+#info,
+#log,
+#log p,
+.note {
+  color: #f4efe2 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
-/* Deixa todos os botões (ativos e desativados) com leitura nítida */
+#info b {
+  color: #f7d06b !important;
+}
+
+/* Fundo escuro translúcido dentro dos botões para destacar as letras claras */
 #acts button {
-  color: var(--tx) !important;
+  background-color: rgba(14, 18, 24, 0.72) !important;
+  color: #f4efe2 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
+/* Botões desativados (antes de clicar no herói) com letras bem legíveis */
 #acts button:disabled {
-  opacity: 0.72 !important;
-  background: rgba(0, 0, 0, 0.06) !important;
-  color: var(--tx) !important;
+  opacity: 0.78 !important;
+  background-color: rgba(14, 18, 24, 0.58) !important;
+  color: #d8d2c5 !important;
 }
+
