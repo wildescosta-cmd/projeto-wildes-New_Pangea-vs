@@ -1192,3 +1192,53 @@ input:focus-visible {
     grid-column: 1 / -1 !important;
   }
 }
+/* =========================================
+   CORREÇÃO DE COR E NITIDEZ DAS LETRAS
+   ========================================= */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.pn,
+#info,
+#log,
+#log p,
+.pn .note {
+  color: #f8f5ec !important;
+  /* Sombra seca de 1px: dá contraste sem borrar a borda da letra */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85) !important;
+}
+
+#info b {
+  color: #f7d06b !important;
+}
+
+/* Apenas dentro do modal (#ov) o texto acompanha o tema claro/escuro */
+#ov .note {
+  color: var(--tx) !important;
+  text-shadow: none !important;
+  font-weight: 600;
+}
+
+/* Botões com letras brancas nítidas */
+#acts button {
+  color: #ffffff !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9) !important;
+}
+
+#acts button:hover:not(:disabled) {
+  color: #0e1218 !important;
+  text-shadow: none !important;
+}
+
+#acts button:nth-child(5):hover:not(:disabled) {
+  color: #ffffff !important;
+}
+
+#acts button:disabled {
+  opacity: 0.85 !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #f8f5ec !important;
+}
