@@ -736,3 +736,9 @@ select:focus-visible {
   background-color: rgba(255, 255, 255, 0.04) !important;
   color: #e2ddd2 !important;
 }
+/* Corrige apenas o texto do rodapé dentro das janelas (#ov) */
+#ov .note {
+  color: var(--tx) !important;
+  text-shadow: none !important;
+  font-weight: 600;
+}
