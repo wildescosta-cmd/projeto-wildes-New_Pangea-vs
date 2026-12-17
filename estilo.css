@@ -1,7 +1,6 @@
-/* =========================================
-1. VARIÁVEIS E TEMAS
-   ========================================= */
+/* 1. VARIÁVEIS E TEMAS */
 :root {
+  color-scheme: dark;
   --bg: #0e1218;
   --pn: #171d26;
   --ln: #2b3442;
@@ -12,6 +11,8 @@
   --va: #6a9ce0;
   --ou: #e3bb4d;
   --na: #b05ae0;
+  --raio: clamp(4px, 0.6vw, 6px);
+  --vao: clamp(6px, 1vw, 10px);
 
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -20,6 +21,7 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
+    color-scheme: light;
     --bg: #e8e2d2;
     --pn: #f4efe2;
     --ln: #c4baa2;
@@ -33,13 +35,23 @@
   }
 }
 
-:root[data-theme="dark"] {
-  --bg: #0e1218;
+/* Painéis, mapa e história são sempre escuros, em qualquer tema */
+.pn,
+#mp,
+#st {
+  color-scheme: dark;
+  --pn: #171d26;
+  --ln: #2b3442;
+  --tx: #e8e1d0;
+  --mt: #c5ccd8;
+  --pe: #d0613f;
+  --da: #68ae62;
+  --va: #6a9ce0;
+  --ou: #e3bb4d;
+  --na: #b05ae0;
 }
 
-/* =========================================
-2. RESET E ESTRUTURA BASE
-   ========================================= */
+/* 2. BASE */
 *,
 *::before,
 *::after {
@@ -49,8 +61,6 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
 }
 
 html,
@@ -63,9 +73,12 @@ body {
 body {
   background: var(--bg);
   color: var(--tx);
-  font: 16px/1.5 Spectral, Georgia, serif;
+  font: clamp(0.9rem, 0.85rem + 0.25vw, 1rem)/1.5 Spectral, Georgia, serif;
   min-height: 100vh;
   min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -79,69 +92,72 @@ main {
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 12px;
+  padding: clamp(8px, 1.5vw, 20px);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr);
-  gap: 20px;
+  gap: clamp(10px, 2vw, 24px);
   align-items: start;
 }
 
 h1 {
-  font-size: clamp(18px, 2.2vw, 26px);
+  font-size: clamp(1.125rem, 0.8rem + 1.4vw, 1.625rem);
   margin: 0 0 2px;
   letter-spacing: 0.04em;
 }
 
 #sub {
   color: var(--mt);
-  font-size: clamp(13px, 1.4vw, 15px);
-  margin: 0 0 8px;
+  font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 1rem);
+  margin: 0 0 clamp(4px, 1vh, 8px);
 }
 
 canvas {
+  display: block;
   width: 100%;
   max-width: min(660px, calc(100dvh - 95px));
   aspect-ratio: 1;
+  margin: 0 auto;
   background: var(--pn);
   border: 1px solid var(--ln);
   touch-action: manipulation;
-  display: block;
-  margin: 0 auto;
 }
 
-/* =========================================
-3. PAINÉIS, INFORMAÇÕES E LOG
-   ========================================= */
+/* 3. PAINÉIS E LOG */
 .pn {
   background: linear-gradient(180deg, #4f545c 0%, #262b33 50%, #11151c 100%);
   border: 1px solid #6b7280;
   border-top: 2px solid var(--ou);
-  border-radius: 4px;
+  border-radius: var(--raio);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-  padding: 12px 14px;
-  margin-bottom: 12px;
+  padding: clamp(8px, 1.4vw, 14px) clamp(10px, 1.6vw, 16px);
+  margin-bottom: clamp(8px, 1.4vh, 14px);
   color: #f8f5ec;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
+}
+
+.pn.ajuda {
+  font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  color: var(--mt);
 }
 
 #info {
-  min-height: 84px;
-  font-size: 15px;
+  min-height: clamp(64px, 11vh, 88px);
+  font-size: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
 }
 
 #info b {
-  font-family: Cinzel, serif;
+  font-family: Cinzel, Georgia, serif;
   color: #f7d06b;
   letter-spacing: 0.04em;
 }
 
 .bar {
-  height: 8px;
+  height: clamp(6px, 1vh, 9px);
+  margin: 4px 0 8px;
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid var(--ln);
   border-radius: 99px;
   overflow: hidden;
-  margin: 4px 0 8px;
 }
 
 .bar i {
@@ -151,23 +167,11 @@ canvas {
   transition: width 0.3s ease;
 }
 
-#acts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  --cor-ordem: var(--ou);
-}
-
-#acts[data-ordem="P"] { --cor-ordem: var(--pe); }
-#acts[data-ordem="D"] { --cor-ordem: var(--da); }
-#acts[data-ordem="V"] { --cor-ordem: var(--va); }
-
 #log {
-  height: 165px;
+  height: clamp(95px, 20dvh, 190px);
   overflow-y: auto;
-  font-size: 14px;
-  color: #f8f5ec;
   padding-right: 6px;
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 1rem);
 }
 
 #log p {
@@ -177,17 +181,12 @@ canvas {
 }
 
 #log p:first-child {
-  color: #ffffff;
+  color: #fff;
   font-weight: 600;
 }
 
-#log::-webkit-scrollbar {
-  width: 5px;
-}
-#log::-webkit-scrollbar-thumb {
-  background: var(--ln);
-  border-radius: 4px;
-}
+#log::-webkit-scrollbar { width: 5px; }
+#log::-webkit-scrollbar-thumb { background: var(--ln); border-radius: 4px; }
 
 .o { font-weight: 700; text-shadow: 0 0 8px currentColor; }
 .P { color: var(--pe); }
@@ -196,30 +195,20 @@ canvas {
 .Q { color: var(--ou); }
 .N { color: var(--na); }
 
-/* =========================================
-4. BOTÕES E HIERARQUIA TÁTICA
-   ========================================= */
+/* 4. BOTÕES */
 button {
-  font-size: 13px;
+  min-height: clamp(38px, 6dvh, 50px);
+  padding: clamp(6px, 1.2vw, 10px);
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 10px;
-  background: linear-gradient(180deg, rgba(227, 187, 77, 0.14) 0%, rgba(227, 187, 77, 0.04) 100%);
+  background: linear-gradient(180deg, rgba(227, 187, 77, 0.14), rgba(227, 187, 77, 0.04));
   color: var(--tx);
   border: 1px solid rgba(227, 187, 77, 0.55);
-  border-radius: 4px;
+  border-radius: var(--raio);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  min-height: 44px;
   transition: all 0.18s ease;
-}
-
-button:hover:not(:disabled) {
-  background: linear-gradient(180deg, var(--ou) 0%, #c49b32 100%);
-  border-color: #fff3c4;
-  color: #120e07;
-  box-shadow: 0 0 12px rgba(227, 187, 77, 0.45);
-  transform: translateY(-1px);
 }
 
 button:active:not(:disabled) {
@@ -229,7 +218,6 @@ button:active:not(:disabled) {
 button:disabled {
   background: rgba(255, 255, 255, 0.04);
   border-color: var(--ln);
-  color: #e2ddd2;
   opacity: 0.65;
   box-shadow: none;
   cursor: not-allowed;
@@ -242,132 +230,130 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+#acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--vao);
+  --cor-ordem: var(--ou);
+}
+
+#acts[data-ordem="P"] { --cor-ordem: var(--pe); }
+#acts[data-ordem="D"] { --cor-ordem: var(--da); }
+#acts[data-ordem="V"] { --cor-ordem: var(--va); }
+
 #acts button {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
 }
 
 #acts button:nth-child(1) {
-  background: linear-gradient(180deg, rgba(197, 204, 216, 0.18) 0%, rgba(197, 204, 216, 0.05) 100%);
+  background: linear-gradient(180deg, rgba(197, 204, 216, 0.18), rgba(197, 204, 216, 0.05));
   border-color: rgba(197, 204, 216, 0.55);
-}
-#acts button:nth-child(1):hover:not(:disabled) {
-  background: #c5ccd8;
-  border-color: #ffffff;
-  color: #0e1218;
 }
 
 #acts button:nth-child(2),
 #acts button:nth-child(3) {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--cor-ordem) 24%, transparent) 0%, rgba(0, 0, 0, 0.25) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cor-ordem) 24%, transparent), rgba(0, 0, 0, 0.25));
   border: 1.5px solid var(--cor-ordem);
   box-shadow: 0 0 10px color-mix(in srgb, var(--cor-ordem) 25%, transparent);
 }
-#acts button:nth-child(2):hover:not(:disabled),
-#acts button:nth-child(3):hover:not(:disabled) {
-  background: var(--cor-ordem);
-  border-color: #ffffff;
-  color: #0e1218;
-}
 
 #acts button:nth-child(4) {
-  background: linear-gradient(180deg, rgba(176, 90, 224, 0.16) 0%, rgba(176, 90, 224, 0.04) 100%);
+  background: linear-gradient(180deg, rgba(176, 90, 224, 0.16), rgba(176, 90, 224, 0.04));
   border-color: rgba(176, 90, 224, 0.55);
 }
-#acts button:nth-child(4):hover:not(:disabled) {
-  background: var(--na);
-  border-color: #f3d9ff;
-  color: #0e1218;
-}
 
+/* Encerrar turno */
 #acts button:nth-child(5) {
   grid-column: 1 / -1;
   margin-top: 4px;
-  background: linear-gradient(180deg, rgba(208, 65, 65, 0.24) 0%, rgba(120, 25, 25, 0.16) 100%);
+  background: linear-gradient(180deg, rgba(208, 65, 65, 0.24), rgba(120, 25, 25, 0.16));
   border: 1px solid #d9534f;
   color: #ffb8b5;
 }
-#acts button:nth-child(5):hover:not(:disabled) {
-  background: #c93b36;
-  border-color: #ff9996;
-  color: #ffffff;
-}
 
+/* Trocar de modo */
 #acts button:nth-child(n+6) {
   grid-column: 1 / -1;
+  min-height: clamp(34px, 5dvh, 40px);
   background: rgba(255, 255, 255, 0.03);
   border: 1px dashed var(--ln);
   color: var(--mt);
-  font-size: 12px;
-  min-height: 38px;
+  font-size: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
 }
-#acts button:nth-child(n+6):hover:not(:disabled) {
-  background: var(--ln);
-  border-style: solid;
-  color: var(--tx);
+
+/* Efeitos só com mouse, para não "grudar" no toque */
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    background: linear-gradient(180deg, var(--ou), #c49b32);
+    border-color: #fff3c4;
+    color: #120e07;
+    box-shadow: 0 0 12px rgba(227, 187, 77, 0.45);
+    transform: translateY(-1px);
+  }
+  #acts button:hover:not(:disabled) { color: #0e1218; text-shadow: none; }
+  #acts button:nth-child(1):hover:not(:disabled) { background: #c5ccd8; border-color: #fff; }
+  #acts button:nth-child(2):hover:not(:disabled),
+  #acts button:nth-child(3):hover:not(:disabled) { background: var(--cor-ordem); border-color: #fff; }
+  #acts button:nth-child(4):hover:not(:disabled) { background: var(--na); border-color: #f3d9ff; }
+  #acts button:nth-child(5):hover:not(:disabled) { background: #c93b36; border-color: #ff9996; color: #fff; }
+  #acts button:nth-child(n+6):hover:not(:disabled) { background: var(--ln); border-style: solid; color: var(--tx); }
 }
-/* =========================================
-5. MODAL / OVERLAY (#ov) E FICHAS (.sl)
-   ========================================= */
+
+/* 5. MODAL (#ov) E FICHAS (.sl) */
 #ov {
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 10, 0.88);
-  backdrop-filter: blur(4px);
+  z-index: 9;
   display: none;
   align-items: center;
   justify-content: center;
-  padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px));
-  z-index: 9;
+  padding: max(12px, env(safe-area-inset-top, 0px)) clamp(8px, 2vw, 16px) max(12px, env(safe-area-inset-bottom, 0px));
+  background: rgba(5, 7, 10, 0.88);
+  backdrop-filter: blur(4px);
 }
 
 #ov > div {
-  background: var(--pn);
-  border: 1px solid var(--ou);
-  border-radius: 6px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-  max-width: 620px;
-  width: 100%;
+  width: min(96vw, 620px);
   max-height: calc(100dvh - 24px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 22px 22px 60px;
+  padding: clamp(14px, 3vw, 22px) clamp(12px, 3vw, 22px) clamp(56px, 9dvh, 68px);
+  background: var(--pn);
+  border: 1px solid var(--ou);
+  border-radius: clamp(6px, 1vw, 8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
   text-align: center;
 }
 
 #ov h2 {
   margin: 0 0 8px;
-  font-size: clamp(19px, 3vw, 22px);
+  font-size: clamp(1.1875rem, 1rem + 1vw, 1.375rem);
   color: var(--ou);
   letter-spacing: 0.05em;
 }
 
 #ov p {
-  margin: 0 auto 14px;
+  margin: 0 auto clamp(10px, 2vh, 14px);
   line-height: 1.45;
 }
 
-/* Campos padrão do modal (2 colunas no PC) */
 #ov label {
   display: inline-flex;
   flex-direction: column;
-  width: calc(50% - 6px);
-  vertical-align: top;
-  margin-bottom: 12px;
-  font-size: 13px;
-  font-weight: 600;
   gap: 4px;
+  width: calc(50% - 6px);
+  margin-bottom: clamp(8px, 1.8vh, 12px);
+  vertical-align: top;
   text-align: left;
+  font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  font-weight: 600;
 }
 
-#ov label:nth-of-type(odd) {
-  margin-right: 12px;
-}
+#ov label:nth-of-type(odd) { margin-right: 12px; }
 
 .sy {
-  width: 18px;
-  height: 18px;
+  width: clamp(16px, 2.5vw, 20px);
+  height: clamp(16px, 2.5vw, 20px);
   margin-right: 4px;
   object-fit: contain;
   vertical-align: middle;
@@ -377,91 +363,85 @@ input:focus-visible {
 #ov select {
   width: 100%;
   min-width: 0;
+  min-height: clamp(38px, 5.5dvh, 44px);
+  margin: 0;
+  padding: clamp(6px, 1.2vw, 9px) clamp(8px, 1.6vw, 12px);
   background: var(--bg);
   color: var(--tx);
   border: 1px solid var(--ln);
-  border-radius: 4px;
-  padding: 8px 10px;
+  border-radius: clamp(4px, 0.8vw, 8px);
   font-family: Spectral, Georgia, serif;
-  font-size: 15px;
-  margin: 0;
+  font-size: clamp(1rem, 0.95rem + 0.1vw, 1.0625rem); /* 16px ou mais: sem zoom no iOS */
 }
 
 #ov input:focus,
-#ov select:focus {
-  border-color: var(--ou);
-  outline: none;
-}
+#ov select:focus { border-color: var(--ou); }
 
 #ov button:not(.sl button) {
   display: block;
   width: 100%;
-  max-width: 380px;
-  margin: 0 auto 10px;
+  max-width: clamp(280px, 75vw, 380px);
+  margin: 0 auto clamp(8px, 1.5vh, 10px);
 }
 
-#ov > div > button:last-child,
-#ov > div > div:last-child button:last-child {
-  margin-top: 18px;
+#ov > div > button:last-child:not(.sl button),
+#ov > div > div:last-child button:last-child:not(.sl button) {
+  margin-top: clamp(14px, 2.5vh, 18px);
 }
 
-/* Fichas de equipe (.sl) no PC: tudo alinhado em 1 linha */
 .sl {
   display: grid;
-  grid-template-columns: 38px 1.3fr 1fr 1fr auto;
-  gap: 8px;
+  grid-template-columns: clamp(32px, 5vw, 38px) 1.3fr 1fr 1fr auto;
+  gap: clamp(6px, 1.2vw, 10px);
   align-items: end;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
+  margin-bottom: clamp(10px, 1.8vh, 12px);
+  padding-bottom: clamp(8px, 1.5vh, 10px);
   border-bottom: 1px solid var(--ln);
   text-align: left;
 }
 
-.sl label {
+#ov .sl label {
   display: flex;
   width: 100%;
   margin: 0;
 }
 
 .sl .sy {
-  width: 36px;
-  height: 36px;
+  width: clamp(30px, 4.5vw, 36px);
+  height: clamp(30px, 4.5vw, 36px);
   margin: 0;
   align-self: center;
 }
 
 #ov .sl button {
   margin: 0;
-  height: 39px;
-  min-height: 39px;
-  padding: 0 12px;
-  font-size: 12px;
+  height: clamp(34px, 5.5dvh, 40px);
+  min-height: clamp(34px, 5.5dvh, 40px);
+  padding: 0 clamp(8px, 1.8vw, 12px);
+  font-size: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
 }
 
-.note {
-  font-size: 13px;
+#ov .note {
+  font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
   color: var(--tx);
-  text-shadow: none;
   font-weight: 600;
 }
 
-/* =========================================
-6. CRÉDITOS ROLANTES (#cr)
-   ========================================= */
+/* 6. CRÉDITOS */
 #cr {
-  height: min(230px, 45dvh);
-  overflow: hidden;
   position: relative;
+  height: clamp(160px, 35dvh, 230px);
   margin-bottom: 12px;
+  overflow: hidden;
 }
 
 #cri {
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
-  top: 0;
   text-align: center;
-  font-size: 17px;
+  font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.0625rem);
   animation: up 30s linear forwards;
 }
 
@@ -470,47 +450,33 @@ input:focus-visible {
   to { transform: translateY(-100%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #cri { animation: none; position: static; }
-  #cr { overflow: auto; }
-}
-
-/* =========================================
-7. MAPA INTERATIVO E HOTSPOTS (#mp / .hs)
-   ========================================= */
+/* 7. MAPA */
 #mp {
   position: fixed;
   inset: 0;
-  background: #06080c;
   z-index: 8;
   display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   overflow: auto;
+  overscroll-behavior: contain;
   touch-action: pan-x pan-y pinch-zoom;
   -webkit-overflow-scrolling: touch;
-  padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px));
-}
-
-#mp[style*="block"] {
-  display: flex !important;
+  padding: max(8px, env(safe-area-inset-top, 0px)) clamp(6px, 1.5vw, 12px) calc(clamp(64px, 10dvh, 80px) + env(safe-area-inset-bottom, 0px));
+  background: #06080c;
 }
 
 #mpw {
   position: relative;
-  width: min(100%, 1100px, calc((100dvh - 88px) * 1.5));
+  width: min(100%, 1100px, calc((100dvh - 150px) * 1.5));
   aspect-ratio: 3 / 2;
   margin: 0 auto;
   border: 1px solid var(--ou);
   container-type: inline-size;
-  flex-shrink: 0;
 }
 
 #mpw > img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: contain;
 }
 
@@ -524,9 +490,9 @@ input:focus-visible {
   transform: translate(-50%, -50%);
   min-height: 0;
   padding: clamp(2px, 0.45cqw, 5px) clamp(5px, 0.9cqw, 10px);
+  border: 1.5px solid var(--c);
   border-radius: 20px;
   background: rgba(8, 10, 14, 0.85);
-  border: 1.5px solid var(--c);
   color: #fff;
   font-size: clamp(9px, 1.35cqw, 14px);
   line-height: 1.25;
@@ -534,7 +500,10 @@ input:focus-visible {
   animation: pl 2.4s ease-in-out infinite;
 }
 
-.hs:hover:not(:disabled) {
+/* Mantém o marcador no lugar ao tocar ou passar o mouse */
+.hs:hover:not(:disabled),
+.hs:active:not(:disabled) {
+  transform: translate(-50%, -50%);
   background: var(--c);
   color: #10110f;
 }
@@ -545,13 +514,11 @@ input:focus-visible {
   margin-right: 3px;
 }
 
-.hs.pz {
-  box-shadow: 0 0 18px 6px rgba(150, 230, 170, 0.55);
-}
+.hs.pz { box-shadow: 0 0 18px 6px rgba(150, 230, 170, 0.55); }
 
 .hs.ct {
-  font-size: clamp(8px, 1.15cqw, 13px);
   padding: clamp(1px, 0.3cqw, 3px) clamp(4px, 0.75cqw, 8px);
+  font-size: clamp(8px, 1.15cqw, 13px);
   animation: none;
 }
 
@@ -560,37 +527,29 @@ input:focus-visible {
   50% { box-shadow: 0 0 12px 3px var(--c); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hs { animation: none; }
-}
-
 #mpt {
-  width: min(100%, 1100px, calc((100dvh - 88px) * 1.5));
-  margin: 8px auto 0;
-  font-size: clamp(12px, 1.5vw, 14px);
+  width: min(100%, 1100px);
+  margin: clamp(8px, 1.5vh, 14px) auto 0;
+  font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
   color: var(--mt);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  line-height: 1.45;
 }
 
 #mpt button {
-  min-height: 38px;
-  padding: 6px 14px;
+  display: block;
+  width: 100%;
+  max-width: clamp(280px, 80vw, 420px);
+  margin: clamp(8px, 1.5vh, 12px) auto 0;
 }
 
-/* =========================================
-8. TELA DE HISTÓRIA / CUTSCENE (#st)
-   ========================================= */
+/* 8. HISTÓRIA (#st) */
 #st {
   position: fixed;
   inset: 0;
   z-index: 10;
   display: none;
-  background: #06080c;
   height: 100dvh;
+  background: #06080c;
 }
 
 #st img {
@@ -608,637 +567,138 @@ input:focus-visible {
   bottom: 0;
   max-height: 70%;
   overflow-y: auto;
-  text-align: center;
-  color: #f1ead9;
-  padding: 56px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  padding: clamp(32px, 6dvh, 56px) clamp(12px, 3vw, 20px) calc(clamp(16px, 3dvh, 22px) + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(transparent, rgba(5, 7, 10, 0.88) 30%, #05070a);
+  color: #f1ead9;
+  text-align: center;
 }
 
 #st h2 {
   margin: 0 0 6px;
   color: #e3bb4d;
-  font-size: clamp(20px, 3vw, 34px);
+  font-size: clamp(1.25rem, 0.8rem + 2vw, 2.125rem);
 }
 
 #st p {
   max-width: 68ch;
-  margin: 0 auto 14px;
-  font-size: clamp(16px, 1.6vw, 22px);
+  margin: 0 auto clamp(10px, 2vh, 14px);
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.375rem);
 }
 
 #st button {
-  color: #f1ead9;
-  margin: 0 6px;
-  min-width: 150px;
+  min-width: clamp(125px, 25vw, 150px);
+  min-height: clamp(38px, 5.5dvh, 44px);
+  margin: 4px 6px;
   border-color: #e3bb4d;
 }
 
-/* =========================================
-9. REGRAS EXCLUSIVAS DO PC (960px+)
-   Mantém 100% do seu visual original no computador
-   ========================================= */
+@media (hover: hover) {
+  #st button:hover:not(:disabled) { color: #120e07; }
+}
+
+/* 9. RESPONSIVO */
 @media (min-width: 960px) {
   main {
-    max-width: 1440px;
     width: 96%;
-    min-height: 100vh;
+    max-width: 1440px;
+    min-height: 100dvh;
     align-content: center;
     grid-template-columns: minmax(520px, 680px) minmax(360px, 1fr);
     gap: 24px;
     padding: 20px;
   }
-
-  canvas {
-    max-width: 680px;
-  }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  #sub {
-    font-size: 16px;
-  }
-
-  #info,
-  #log {
-    font-size: 16px;
-  }
-
-  #log {
-    height: 190px;
-  }
-
-  #acts button {
-    font-size: 14px;
-    min-height: 50px;
-  }
+  canvas { max-width: min(680px, calc(100dvh - 110px)); }
 }
 
-/* =========================================
-10. REGRAS EXCLUSIVAS PARA TABLET E CELULAR (até 959px)
-    Não afeta o PC em nada
-    ========================================= */
 @media (max-width: 959px) {
   main {
     grid-template-columns: 1fr;
     max-width: 680px;
-    padding: 10px;
-    gap: 10px;
   }
-
   h1,
-  #sub {
-    text-align: center;
-  }
+  #sub { text-align: center; }
+  canvas { max-width: min(100%, 48dvh); }
+  #info { min-height: 0; }
+  #log { height: clamp(90px, 16dvh, 120px); }
+}
 
-  canvas {
-    max-width: min(100%, 48dvh);
-    margin: 0 auto;
+/* Mapa em tela cheia em celulares e tablets */
+@media (max-width: 959px), (pointer: coarse) {
+  #mp { padding: 0; }
+  #mpw {
+    width: max(100vw, 150vh);
+    width: max(100vw, 150dvh); /* cobre a tela sem distorcer */
+    max-width: none;
+    margin: 0;
+    border: 0;
   }
-
-  #info {
-    min-height: auto;
-    font-size: 14px;
-    padding: 10px 12px;
-  }
-
-  #log {
-    height: 110px;
-    font-size: 13px;
-  }
-
-  #acts button {
-    min-height: 46px;
-    padding: 8px 6px;
-    font-size: 12px;
-  }
-
-  #ov input,
-  #ov select {
-    font-size: 16px; /* Evita zoom automático no iOS */
+  #mpt {
+    position: sticky;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   }
 }
 
-/* Cutscene em tela em pé (celular/tablet retrato) */
 @media (max-width: 959px) and (orientation: portrait) {
   #st img {
     height: 58%;
     object-fit: contain;
-    object-position: center center;
   }
-
-  #st .cap {
-    max-height: 55dvh;
-    padding-top: 36px;
-  }
+  #st .cap { max-height: 55dvh; }
 }
 
-/* Celular/Tablet deitado (paisagem) */
-@media (max-width: 959px) and (orientation: landscape) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 600px) {
   main {
-    grid-template-columns: calc(100dvh - 78px) minmax(0, 1fr);
-    max-width: 100%;
-    padding: 8px 12px;
-    gap: 12px;
-  }
-
-  h1 {
-    font-size: 16px;
-    text-align: left;
-  }
-
-  #sub {
-    font-size: 12px;
-    margin-bottom: 4px;
-    text-align: left;
-  }
-
-  canvas {
+    grid-template-columns: min(calc(100dvh - 78px), 55vw) minmax(0, 1fr);
     max-width: 100%;
   }
-
-  .pn {
-    padding: 8px 10px;
-    margin-bottom: 8px;
-  }
-
-  #log {
-    height: 85px;
-  }
-
-  #acts button {
-    min-height: 38px;
-    padding: 6px;
-    font-size: 11px;
-  }
+  h1,
+  #sub { text-align: left; }
+  h1 { font-size: clamp(0.875rem, 2vw, 1rem); }
+  canvas { max-width: 100%; }
+  #log { height: clamp(70px, 18dvh, 95px); }
 }
 
-/* Celulares estreitos (até 599px): cards compactos no modal */
 @media (max-width: 599px) {
-  #ov > div {
-    padding: 14px 12px 64px;
-  }
-
   #ov label {
     display: flex;
     width: 100%;
-    margin-right: 0;
   }
+  #ov label:nth-of-type(odd) { margin-right: 0; }
 
   .sl {
-    grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: clamp(30px, 8vw, 36px) minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(6px, 2vw, 8px);
+    padding: clamp(8px, 2.5vw, 10px);
     background: rgba(0, 0, 0, 0.22);
     border: 1px solid var(--ln);
     border-radius: 6px;
-    padding: 10px;
-    margin-bottom: 10px;
   }
-
-  .sl .sy {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    width: 30px;
-    height: 30px;
-  }
-
-  .sl > :nth-child(2) {
-    grid-column: 2 / -1;
-    grid-row: 1;
-  }
-
-  .sl > :nth-child(3) {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .sl > :nth-child(4) {
-    grid-column: 3;
-    grid-row: 2;
-  }
+  .sl .sy { grid-column: 1; grid-row: 1 / 3; }
+  .sl > :nth-child(2) { grid-column: 2 / -1; grid-row: 1; }
+  .sl > :nth-child(3) { grid-column: 2; grid-row: 2; }
+  .sl > :nth-child(4) { grid-column: 3; grid-row: 2; }
 
   #ov .sl button {
     grid-column: 2 / -1;
     grid-row: 3;
     width: 100%;
-    min-height: 32px;
-    height: 32px;
-    font-size: 11px;
     background: rgba(208, 65, 65, 0.14);
     border-color: rgba(217, 83, 79, 0.5);
     color: #ffb8b5;
   }
 }
 
-/* Telas muito finas (< 370px) */
 @media (max-width: 370px) {
-  #acts {
-    grid-template-columns: 1fr;
-  }
-  #acts button {
-    grid-column: 1 / -1 !important;
-  }
-}
-/* =========================================
-6. CRÉDITOS ROLANTES (#cr)
-   ========================================= */
-#cr {
-  height: min(230px, 45dvh);
-  overflow: hidden;
-  position: relative;
-  margin-bottom: 12px;
+  #acts { grid-template-columns: 1fr; }
+  #acts button:nth-child(n) { grid-column: 1 / -1; }
 }
 
-#cri {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  text-align: center;
-  font-size: 17px;
-  animation: up 30s linear forwards;
-}
-
-@keyframes up {
-  from { transform: translateY(230px); }
-  to { transform: translateY(-100%); }
-}
-
+/* 10. MOVIMENTO REDUZIDO */
 @media (prefers-reduced-motion: reduce) {
-  #cri {
-    animation: none;
-    position: static;
-  }
-  #cr {
-    overflow: auto;
-  }
-}
-
-/* =========================================
-7. MAPA INTERATIVO E HOTSPOTS (#mp / .hs)
-   ========================================= */
-#mp {
-  position: fixed;
-  inset: 0;
-  background: #06080c;
-  z-index: 8;
-  display: none;
-  overflow-y: auto;
-  overflow-x: hidden;
-  touch-action: pan-x pan-y pinch-zoom;
-  -webkit-overflow-scrolling: touch;
-  padding: max(8px, env(safe-area-inset-top, 0px)) 8px calc(72px + env(safe-area-inset-bottom, 0px));
-}
-
-#mpw {
-  position: relative;
-  /* No PC: ajusta para caber o mapa e o texto juntos na tela */
-  width: min(100%, 1100px, calc((100dvh - 150px) * 1.5));
-  aspect-ratio: 3 / 2;
-  margin: 0 auto;
-  border: 1px solid var(--ou);
-  container-type: inline-size;
-}
-
-#mpw > img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-}
-
-#hs {
-  position: absolute;
-  inset: 0;
-}
-
-.hs {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  min-height: 0;
-  padding: clamp(2px, 0.45cqw, 5px) clamp(5px, 0.9cqw, 10px);
-  border-radius: 20px;
-  background: rgba(8, 10, 14, 0.85);
-  border: 1.5px solid var(--c);
-  color: #fff;
-  font-size: clamp(9px, 1.35cqw, 14px);
-  line-height: 1.25;
-  white-space: nowrap;
-  animation: pl 2.4s ease-in-out infinite;
-}
-
-.hs:hover:not(:disabled) {
-  background: var(--c);
-  color: #10110f;
-}
-
-.hs .sy {
-  width: 1.45em;
-  height: 1.45em;
-  margin-right: 3px;
-}
-
-.hs.pz {
-  box-shadow: 0 0 18px 6px rgba(150, 230, 170, 0.55);
-}
-
-.hs.ct {
-  font-size: clamp(8px, 1.15cqw, 13px);
-  padding: clamp(1px, 0.3cqw, 3px) clamp(4px, 0.75cqw, 8px);
-  animation: none;
-}
-
-@keyframes pl {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
-  50% { box-shadow: 0 0 12px 3px var(--c); }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  #cr { overflow: auto; }
+  #cri { position: static; animation: none; }
   .hs { animation: none; }
-}
-
-/* Texto e botões abaixo do mapa: fluem naturalmente com a rolagem */
-#mpt {
-  width: min(100%, 1100px);
-  margin: 10px auto 0;
-  font-size: clamp(13px, 1.5vw, 15px);
-  color: var(--mt);
-  line-height: 1.45;
-}
-
-#mpt button {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  margin: 10px auto 0;
-}
-
-/* --- CELULAR / TABLET EM PÉ: mapa usa 100% da largura sem ser limitado --- */
-@media (max-width: 959px) and (orientation: portrait) {
-  #mp {
-    padding: max(6px, env(safe-area-inset-top, 0px)) 6px calc(76px + env(safe-area-inset-bottom, 0px));
-  }
-
-  #mpw {
-    width: 100%;
-    max-width: none;
-  }
-}
-
-/* --- CELULAR / TABLET NA HORIZONTAL: mapa ocupa 100% da tela inteira --- */
-@media (orientation: landscape) and (max-height: 600px) {
-  #mp {
-    padding: 0 0 calc(68px + env(safe-area-inset-bottom, 0px));
-  }
-
-  #mpw {
-    width: min(100vw, calc(100dvh * 1.5));
-    height: min(100dvh, calc(100vw / 1.5));
-    max-width: none;
-    border-left: none;
-    border-right: none;
-  }
-
-  #mpt {
-    padding: 12px 16px 0;
-  }
-}
-/* =========================================
-8. TELA DE HISTÓRIA / CUTSCENE (#st)
-   ========================================= */
-#st {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: none;
-  background: #06080c;
-  height: 100dvh;
-}
-
-#st img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (orientation: portrait) {
-  #st img {
-    height: 58%;
-    object-fit: contain;
-    object-position: center center;
-  }
-}
-
-#st .cap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-height: 55dvh;
-  overflow-y: auto;
-  text-align: center;
-  color: #f1ead9;
-  padding: 36px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(transparent, rgba(5, 7, 10, 0.92) 22%, #05070a);
-}
-
-#st h2 {
-  margin: 0 0 6px;
-  color: #e3bb4d;
-  font-size: clamp(18px, 3vw, 32px);
-}
-
-#st p {
-  max-width: 68ch;
-  margin: 0 auto 12px;
-  font-size: clamp(15px, 1.6vw, 20px);
-}
-
-#st button {
-  color: #f1ead9;
-  margin: 4px 6px;
-  min-width: 135px;
-  min-height: 42px;
-  border-color: #e3bb4d;
-}
-
-/* =========================================
-9. MEDIA QUERIES UNIFICADAS (TABLET E CELULAR)
-   ========================================= */
-
-/* --- PC / Telas Largas (960px+) --- */
-@media (min-width: 960px) {
-  main {
-    min-height: 100dvh;
-    align-content: center;
-    padding: 20px;
-    gap: 24px;
-  }
-}
-
-/* --- Tablets em Pé e Celulares em Pé (até 959px) --- */
-@media (max-width: 959px) {
-  main {
-    grid-template-columns: 1fr;
-    max-width: 680px;
-    padding: 10px;
-    gap: 10px;
-  }
-
-  h1,
-  #sub {
-    text-align: center;
-  }
-
-  /* Limita a altura do tabuleiro para sobrar espaço para os botões na mesma tela */
-  canvas {
-    max-width: min(100%, 48dvh);
-  }
-
-  #info {
-    min-height: auto;
-    font-size: 14px;
-    padding: 10px 12px;
-  }
-
-  #log {
-    height: 110px;
-    font-size: 13px;
-  }
-
-  #acts button {
-    min-height: 46px;
-    padding: 8px 6px;
-    font-size: 12px;
-  }
-}
-
-/* --- Celular / Tablet Deitado (Paisagem com pouca altura) --- */
-@media (orientation: landscape) and (max-height: 540px) {
-  main {
-    grid-template-columns: calc(100dvh - 78px) minmax(0, 1fr);
-    max-width: 100%;
-    padding: 8px 12px;
-    gap: 12px;
-  }
-
-  h1 {
-    font-size: 16px;
-    text-align: left;
-  }
-
-  #sub {
-    font-size: 12px;
-    margin-bottom: 4px;
-    text-align: left;
-  }
-
-  canvas {
-    max-width: 100%;
-  }
-
-  .pn {
-    padding: 8px 10px;
-    margin-bottom: 8px;
-  }
-
-  #log {
-    height: 85px;
-  }
-
-  #acts button {
-    min-height: 38px;
-    padding: 6px;
-    font-size: 11px;
-  }
-}
-
-/* --- Celulares Estreitos (até 520px) --- */
-@media (max-width: 520px) {
-  #ov > div {
-    padding: 14px 12px;
-  }
-
-  #ov label {
-    width: 100%;
-    margin-right: 0;
-  }
-
-  .sl {
-    grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .sl > :nth-child(2) {
-    grid-column: 2 / -1;
-  }
-
-  .sl > .sy {
-    grid-row: 1 / 3;
-    width: 32px;
-    height: 32px;
-  }
-}
-
-/* --- Telas Muito Finas (ex: iPhone SE < 370px) --- */
-@media (max-width: 370px) {
-  #acts {
-    grid-template-columns: 1fr;
-  }
-  #acts button {
-    grid-column: 1 / -1 !important;
-  }
-}
-/* =========================================
-   CORREÇÃO DE COR E NITIDEZ DAS LETRAS
-   ========================================= */
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.pn,
-#info,
-#log,
-#log p,
-.pn .note {
-  color: #f8f5ec !important;
-  /* Sombra seca de 1px: dá contraste sem borrar a borda da letra */
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85) !important;
-}
-
-#info b {
-  color: #f7d06b !important;
-}
-
-/* Apenas dentro do modal (#ov) o texto acompanha o tema claro/escuro */
-#ov .note {
-  color: var(--tx) !important;
-  text-shadow: none !important;
-  font-weight: 600;
-}
-
-/* Botões com letras brancas nítidas */
-#acts button {
-  color: #ffffff !important;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9) !important;
-}
-
-#acts button:hover:not(:disabled) {
-  color: #0e1218 !important;
-  text-shadow: none !important;
-}
-
-#acts button:nth-child(5):hover:not(:disabled) {
-  color: #ffffff !important;
-}
-
-#acts button:disabled {
-  opacity: 0.85 !important;
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  color: #f8f5ec !important;
 }
